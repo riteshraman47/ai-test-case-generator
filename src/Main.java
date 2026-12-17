@@ -1,7 +1,7 @@
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         TestCase tc = new TestCase(
             "TC_001",
             "Valid login",
@@ -10,5 +10,8 @@ public class Main {
             TestType.POSITIVE
         );
         System.out.println(tc.getTitle());
+        AIClient ai = new AIClient();
+String answer = ai.send("Write 1 test case for a login page");
+System.out.println(answer);
     }
 }
