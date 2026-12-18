@@ -5,7 +5,11 @@ import java.net.http.HttpResponse;
 
 public class AIClient {
     public String send(String prompt) throws Exception {
-        String json = "{\"model\":\"llama3.2\",\"prompt\":\"" + prompt + "\",\"stream\":false}";
+        String safe = prompt
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+    .replace("\n", "\\n");
+        String json = "{\"model\":\"llama3.2\",\"prompt\":\"" + safe + "\",\"stream\":false}";
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("http://localhost:11434/api/generate"))

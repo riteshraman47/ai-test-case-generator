@@ -11,7 +11,8 @@ public class Main {
         );
         System.out.println(tc.getTitle());
         AIClient ai = new AIClient();
-String answer = ai.send("Write 1 test case for a login page");
+        String prompt = new PromptBuilder().build("User login page", 5);
+String answer = ai.send(prompt);
 System.out.println(answer);
     }
 }
